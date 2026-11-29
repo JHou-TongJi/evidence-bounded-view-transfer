@@ -8,7 +8,7 @@ target rig exists** against which the result could be scored.
 |---|---|
 | **Delivery** | 7 cameras × 299 frames = **2,093** frames, 1920×1080 at 30 FPS, 9.97 s |
 | **Static geometry** | surface-aligned 2DGS, LiDAR-supervised, **1.07 m** pooled depth MAE over 6.07 M held-out road pixels |
-| **Actor layer** | 6 rigid experts over 42 tracks; **25.2%** of camera-frames carry an emitted actor |
+| **Actor layer** | 6 rigid experts over 4 tracks (ids 17, 18, 42, 67); **25.2%** of camera-frames carry an emitted actor |
 | **Refusal** | **1,020** camera-frames (48.7%) had a temporally valid candidate and every gate refused it |
 | **Compositing safety** | outside-actor RGB MAE ≤ **2.9 × 10⁻⁶** on all seven cameras |
 | **Scope of the guarantee** | actor layer only — static + sky carry 97.3% of delivered pixels and may extrapolate |
@@ -138,8 +138,8 @@ road depth is accurate, and a long tail at range carries the mean. The p90 is
 
 ### Actor registry — what the gates admitted and refused
 
-Six experts over 42 candidate tracks survived the source-side holdout; two were
-rejected. Admission to a given target camera then requires the view-angle,
+Six experts over four tracks (ids 17, 18, 42 and 67) survived the source-side
+holdout; two further candidates were rejected. Admission to a given target camera then requires the view-angle,
 distance-ratio and temporal gates to pass on that camera, which is why an
 accepted expert still appears on some cameras and not others.
 
@@ -283,6 +283,7 @@ calibration and trajectories are not here and cannot be — see
 | `docs/` | Technical report, sensor and data-source notes, compliance statement, results report, failure log |
 | `demo/` | Low-resolution demonstration videos (see licence note below) |
 | `examples/` | Frozen historical 2DGS training and diagnostic scripts |
+| `tools/` | `verify_claims.py` — recomputes every number reported in the manuscript from `evidence/` |
 | `DEPLOY.md` | Reproduction entry point — environment, asset interfaces, re-render and verification |
 
 ---
@@ -316,6 +317,22 @@ checked without either:
 ```bash
 sha256sum -c evidence/checksums.sha256
 ```
+
+### Audit: every number in the paper, recomputed
+
+```bash
+python tools/verify_claims.py            # prints PASSED or lists every mismatch
+python tools/verify_claims.py --verbose  # prints each check
+```
+
+`tools/verify_claims.py` needs only the Python standard library. It does not trust
+stored totals: the pooled depth error is rebuilt from the 240 per-view rows, the
+2,093-frame ledger from the seven per-camera rows, and the split between "no expert
+temporally valid" (546 camera-frames) and "every gate refused a valid candidate"
+(1,020) from the experts' validity windows. It also checks that each accepted
+expert satisfies the thresholds it was admitted under, and that the checksum
+manifest verifies. If a number in the manuscript and a number in `evidence/`
+disagree, this script is the thing that fails.
 
 ---
 

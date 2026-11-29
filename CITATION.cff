@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code or the released evidence, please cite the manuscript
+  below. The source recording (NVIDIA PhysicalAI Autonomous Vehicles NCore) is
+  governed by its own licence and is not part of this release.
+title: "Evidence-Bounded Cross-Vehicle View Transfer with Fail-Closed Abstention"
+type: software
+authors:
+  - family-names: Hou
+    given-names: Jue
+    affiliation: "Hefei Technology College; Tongji University"
+  - family-names: Huang
+    given-names: He
+    affiliation: "Hefei University of Technology"
+  - family-names: Zhou
+    given-names: Yufei
+    affiliation: "Anhui University"
+repository-code: "https://github.com/JHou-TongJi/evidence-bounded-view-transfer"
+url: "https://github.com/JHou-TongJi/evidence-bounded-view-transfer"
+license: Apache-2.0
+keywords:
+  - sensor-rig substitution
+  - cross-platform transfer
+  - Gaussian splatting
+  - observability classes
+  - fail-closed abstention
+  - autonomous delivery vehicles
+# Fill these in after the paper is accepted and after the first GitHub release
+# has been archived on Zenodo (see PUBLISHING.md, step 6).
+# doi: "10.5281/zenodo.XXXXXXX"
+preferred-citation:
+  type: article
+  title: "Evidence-Bounded Cross-Vehicle View Transfer with Fail-Closed Abstention"
+  authors:
+    - family-names: Hou
+      given-names: Jue
+    - family-names: Huang
+      given-names: He
+    - family-names: Zhou
+      given-names: Yufei
+  journal: "Vehicles"
+  year: 2026
+  status: in-review
