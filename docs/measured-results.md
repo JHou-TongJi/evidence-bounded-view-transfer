@@ -275,7 +275,30 @@ behaviour rather than forcing completion with an unvalidated model. Per-camera
 evidence is in the seven JSON files such as
 [`evidence/front_center.json`](../evidence).
 
-### 4.5 What was and was not attained
+### 4.5 Abstention accounting: what was withheld, and what was refused
+
+74.8% of camera-frames carry no actor. Reporting that as a refusal rate would
+overstate what the gates withheld, because it pools two events that differ in
+kind:
+
+| Event | Camera-frames | Share of delivery |
+|---|---:|---:|
+| No admitted expert temporally valid (78 of 299 timestamps x 7 cameras) | 546 | 26.1% |
+| A candidate was valid and every target-side gate refused it | 1,020 | 48.7% |
+| Pooled zero-actor | 1,566 | 74.8% |
+| Actor emitted | 527 | 25.2% |
+
+The 546 follows from the six experts' validity windows recorded in
+[`evidence/actor_expert_registry.csv`](../evidence/actor_expert_registry.csv):
+78 of the 299 timestamps fall outside every window, and each such timestamp is
+empty for all seven cameras. The 1,020 is the remainder of the 1,566, and only
+that remainder is a decision taken by the renderer. Neither figure is a risk
+measurement: both count how much was withheld, and neither says anything about
+the error of what was emitted. `tools/verify_claims.py` rebuilds both numbers
+from the validity windows rather than reading a stored total, so the split fails
+loudly if the evidence and this table ever diverge.
+
+### 4.6 What was and was not attained
 
 | Item | Conclusion |
 |---|---|
